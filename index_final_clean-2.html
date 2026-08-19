@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffe8f0">
+<title>For Khristi Thapa 💗</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+body{
+  min-height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 20% 10%,#fff 0 10%,transparent 30%),
+             linear-gradient(145deg,#fff5f8,#ffd9e7 55%,#ffeef4);
+  color:#2d2630;
+}
+.bg-heart{position:fixed;z-index:0;opacity:.25;pointer-events:none;animation:float 7s linear infinite}
+.wrap{position:relative;z-index:2;width:min(94vw,430px);height:min(92vh,760px)}
+.card{
+  height:100%;padding:30px 24px 26px;border:1px solid #ffffffaa;border-radius:34px;
+  background:#ffffffc7;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 28px 70px #b9326130,inset 0 1px #fff;display:flex;
+  flex-direction:column;justify-content:center;text-align:center;
+}
+section{width:100%}
+.hidden{display:none!important}
+.badge{display:inline-block;margin:0 auto 18px;padding:8px 14px;border-radius:999px;background:#fff;color:#d9366b;font-weight:700;font-size:13px;box-shadow:0 6px 18px #d9366b18}
+.apology-teddy{font-size:76px;line-height:1;margin:2px auto 8px;display:block;filter:drop-shadow(0 10px 14px #8b536333);animation:sadTeddy 1.8s ease-in-out infinite}
+h1{font-size:31px;line-height:1.15;margin:18px 0 10px;color:#df356a;letter-spacing:-.5px}
+.subtitle{font-size:18px;line-height:1.5;color:#5f5860;margin:0 auto;max-width:340px}
+.name{font-weight:800;color:#df356a}
+.divider{width:70px;height:4px;border-radius:99px;background:#f39ab5;margin:24px auto}
+.btn{
+  width:100%;border:0;border-radius:999px;padding:16px 22px;margin-top:20px;
+  background:linear-gradient(90deg,#e83f73,#ee5b88);color:#fff;font-size:17px;
+  font-weight:800;letter-spacing:.2px;box-shadow:0 12px 26px #e83f7350;cursor:pointer;
+  transition:.2s transform,.2s box-shadow;
+}
+.btn:active{transform:scale(.97)}
+.apology-btn{background:linear-gradient(90deg,#e88aa7,#e35b83)}
+.note{font-size:13px;color:#817982;margin-top:14px}
+.question{font-size:25px;line-height:1.35;font-weight:800;color:#3d3540;margin:22px 0}
+.message{font-size:18px;line-height:1.7;color:#5f5860}
+.sparkle{font-size:28px}
+.apology-question{animation:letterIn .45s ease both}
+.answer-row{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.answer-btn{
+  border:1px solid #f0c7d7;border-radius:999px;padding:12px 18px;background:#fff;
+  color:#d9366b;font-weight:800;cursor:pointer;box-shadow:0 7px 18px #b9326118;
+}
+.apology-reaction{min-height:48px;margin-top:13px;font-size:15px;font-weight:700;color:#8a6270}
+.apology-progress{width:100%;height:7px;border-radius:99px;background:#f7dbe5;overflow:hidden;margin:8px 0 4px}
+.apology-progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#f39ab5,#e83f73);transition:width .5s ease}
+.choices{display:flex;gap:12px;flex-direction:column;align-items:center;min-height:128px}
+.choices .btn{margin-top:10px}
+.yes{background:linear-gradient(90deg,#e83f73,#d92f64)}
+.no{background:#fff;color:#d9366b;border:1px solid #f3aec1;box-shadow:none}
+.no:focus-visible,.yes:focus-visible,.btn:focus-visible,.answer-btn:focus-visible,.voice-option:focus-visible{outline:3px solid #f39ab5;outline-offset:3px}
+.noHint{min-height:20px}
+.final-title{font-size:30px}
+.letter-icon{font-size:64px;animation:pulse 1.35s ease-in-out infinite}
+.letter-paper{
+  margin:12px auto 0;padding:22px 20px;text-align:left;max-height:42vh;overflow:auto;
+  border-radius:20px;background:#fffdf8;border:1px solid #f4d9c7;box-shadow:0 12px 28px #b9326120;
+  color:#5f5860;font-family:Georgia,serif;font-size:16px;line-height:1.65;
+}
+.letter-paper p{margin:0 0 14px}
+.letter-sign{text-align:right;font-weight:700;color:#d9366b}
+.voice-option{
+  position:fixed;right:14px;top:14px;z-index:30;border:1px solid #f0c7d7;border-radius:999px;
+  padding:10px 15px;background:#fff;color:#d9366b;font-weight:800;font-size:14px;
+  box-shadow:0 7px 20px #b9326125;cursor:pointer;
+}
+.teddy-wrap{position:fixed;inset:0;z-index:20;pointer-events:none;margin:0;overflow:hidden}
+.teddy-scene{position:absolute;left:0;top:0;width:120px;height:150px;margin:0;animation:teddyWalk 9s linear infinite alternate}
+.walking-teddy{position:absolute;left:18px;top:12px;width:82px;height:120px;filter:drop-shadow(0 8px 8px #8b536333);animation:teddyBob .48s ease-in-out infinite alternate}
+.ear{position:absolute;width:28px;height:28px;border-radius:50%;background:#b97858;top:2px;z-index:1;border:3px solid #9d5e43}
+.ear.left{left:4px}.ear.right{right:4px}
+.head{position:absolute;left:8px;top:10px;width:66px;height:58px;border-radius:48% 48% 44% 44%;background:#c98763;border:3px solid #9d5e43;z-index:2}
+.eye{position:absolute;top:20px;width:7px;height:10px;border-radius:50%;background:#2d2020;animation:blink 4s infinite}
+.eye-left{left:17px}.eye-right{right:17px}
+.muzzle{position:absolute;left:25px;top:31px;width:16px;height:13px;border-radius:50%;font-size:15px;line-height:12px;color:#7e3e55;text-align:center}
+.body{position:absolute;left:13px;top:63px;width:58px;height:43px;border-radius:45% 45% 38% 38%;background:#c98763;border:3px solid #9d5e43}
+.arm{position:absolute;top:66px;width:18px;height:39px;border-radius:14px;background:#b97858;border:3px solid #9d5e43;z-index:3}
+.arm-left{left:2px;transform:rotate(25deg);transform-origin:top center}
+.arm-right{right:0;transform:rotate(-28deg);transform-origin:top center}
+.flower{position:absolute;font-size:27px;right:-24px;top:0;animation:flowerWave .8s ease-in-out infinite alternate}
+.leg{position:absolute;top:98px;width:20px;height:27px;border-radius:12px;background:#a9684d;border:3px solid #8f533e;z-index:1}
+.leg-left{left:16px;animation:walkLeft .48s ease-in-out infinite alternate}
+.leg-right{right:14px;animation:walkRight .48s ease-in-out infinite alternate}
+.walking-teddy.speaking .muzzle{animation:speakMouth .18s ease-in-out infinite alternate}
+.firework,.confetti{position:fixed;pointer-events:none}
+.firework{z-index:25;font-size:28px;animation:firework 1.4s ease-out forwards}
+.confetti{z-index:24;font-size:25px;animation:burst 2.8s ease-out forwards}
+@keyframes sadTeddy{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-6px) rotate(2deg)}}
+@keyframes letterIn{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes pulse{50%{transform:scale(1.08)}}
+@keyframes float{0%{transform:translateY(110vh) rotate(0deg)}100%{transform:translateY(-15vh) rotate(360deg)}}
+@keyframes firework{0%{transform:translate(0,0) scale(.3);opacity:1}65%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1.5) rotate(180deg);opacity:0}}
+@keyframes burst{0%{transform:translate(0,0) scale(.5);opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(360deg) scale(1.2);opacity:0}}
+@keyframes teddyWalk{0%{transform:translate(5vw,62vh)}25%{transform:translate(30vw,20vh)}50%{transform:translate(62vw,60vh)}75%{transform:translate(35vw,72vh)}100%{transform:translate(78vw,28vh)}}
+@keyframes teddyBob{to{transform:translateY(-5px) rotate(2deg)}}
+@keyframes blink{0%,45%,48%,100%{transform:scaleY(1)}46%,47%{transform:scaleY(.08)}}
+@keyframes flowerWave{to{transform:rotate(12deg) translateY(-3px)}}
+@keyframes walkLeft{to{transform:translateY(-5px) rotate(-12deg)}}
+@keyframes walkRight{to{transform:translateY(3px) rotate(12deg)}}
+@keyframes speakMouth{to{transform:scale(1.18) translateY(1px)}}
+@media(max-width:480px){
+  .wrap{height:min(90vh,760px)}
+  .card{padding:24px 18px}
+  h1{font-size:28px}
+  .question{font-size:22px}
+  .message{font-size:16px}
+  .voice-option{right:10px;top:10px;font-size:12px;padding:8px 11px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<button id="voiceBtn" class="voice-option" type="button" onclick="speakTeddy()">🔊 Teddy की आवाज़ सुनें</button>
+
+<div class="wrap">
+<div class="card">
+
+<section id="start">
+  <div class="badge">For my angry bby girl 🥺</div>
+  <div class="apology-teddy">🧸</div>
+  <h1>I know you're angry with me… 🥺</h1>
+  <p class="subtitle">Aur honestly, I don't blame you. I just want to say sorry properly. ❤️</p>
+  <div class="divider"></div>
+  <button class="btn apology-btn" type="button" onclick="startApology()">I'M SORRY 🥺❤️</button>
+  <div class="note">Please ek baar meri baat sun lena…</div>
+</section>
+
+<section id="apologyGame" class="hidden">
+  <div class="sparkle">🥺 💗 🥺</div>
+  <div class="apology-teddy" id="apologyTeddy">🧸</div>
+  <h1 class="apology-question" id="apologyTitle">Ek chhota sa question…</h1>
+  <div class="apology-progress"><div id="apologyFill" class="apology-progress-fill"></div></div>
+  <div class="question" id="apologyQuestion">Kya maine tumhe hurt kiya?</div>
+  <div class="answer-row" id="answerRow">
+    <button class="answer-btn" type="button" onclick="answerApology(true)">Haan 🥺</button>
+    <button class="answer-btn" type="button" onclick="answerApology(false)">Nahi ❤️</button>
+  </div>
+  <div id="apologyReaction" class="apology-reaction">Sach-sach batana… 🥺</div>
+</section>
+
+<section id="question" class="hidden">
+  <div class="sparkle">✨ 💗 ✨</div>
+  <h1>One question, Khristi…</h1>
+  <div class="question">Bby girl, please mere se ring le lo na? 💍🥺</div>
+  <p class="message">No pressure, no big speech — just one honest little question from my heart. 🥹❤️</p>
+  <div class="choices">
+    <button class="btn yes" type="button" onclick="showFinal()">YES, FOREVER 💍</button>
+    <button id="noBtn" class="btn no" type="button" onclick="chooseNo()">NO, NOT YET</button>
+  </div>
+  <div id="noHint" class="note">Tumhara answer jo bhi ho, main respect karunga. ❤️</div>
+</section>
+
+<section id="final" class="hidden">
+  <div class="heart">🥰</div>
+  <h1 class="final-title">Yayy! 💕</h1>
+  <p class="message">Then it's a promise.<br><br>Forever sounds a little more beautiful with you, <span class="name">Khristi</span>. ❤️</p>
+  <div class="divider"></div>
+  <button class="btn" type="button" onclick="openLetter()">OPEN MY LETTER 💌</button>
+  <div class="note">There's something I really want you to read…</div>
+</section>
+
+<section id="letter" class="hidden">
+  <div class="letter-icon">💌</div>
+  <h1 class="final-title">A Little Letter For You</h1>
+  <div class="letter-paper">
+    <p>Dear <span class="name">Bby Girl</span>,</p>
+    <p>I know maine aapko kal raat bahut hurt kiya hoga, aur haan, mujhe uss baat ka regret hai. Mujhe pata hai ki aapko jis cheez se bura lagta hai, main kabhi-kabhi wahi cheez baar-baar bol deta hoon. Haan, main thoda stupid hoon. 🥺</p>
+    <p>Pata nahi aapke past mein aisa kya hua ki kal aapko breath lene mein problem hui, jab main aapko sach jaanne ke liye force kar raha tha. Uske liye <b>I am really sorry. 😔</b></p>
+    <p>Sorry har uss cheez ke liye jo aapko meri wajah se hurt hui. Mera intention kabhi bhi aapko hurt karna nahi tha. But at the end, <b>I always love you. ❤️</b></p>
+    <p>Agar hum aise hi pyaar aur understanding ke saath 4 saal aur saath rahe, toh mera promise hai — main aapko har woh khushi dunga jo aap deserve karti ho. I mean, sabse zyada <b>pyar</b> dunga aapko. ❤️</p>
+    <p>Haan, aur kya hi likhun… Main kabhi apne efforts kam nahi karunga. Jo same efforts main abhi laga raha hoon, woh agle 3 saal bhi lagaunga — aur uske baad bhi. Main chahta hoon ki aap hamesha special feel karo. 🥰</p>
+    <p class="letter-sign">Aapka pyara,<br><b>Mayank</b> 😘❤️</p>
+  </div>
+  <div id="teddySurprise" class="teddy-wrap hidden" aria-hidden="true">
+    <div class="teddy-scene">
+      <div class="walking-teddy">
+        <div class="ear left"></div><div class="ear right"></div>
+        <div class="head">
+          <div class="eye eye-left"></div><div class="eye eye-right"></div>
+          <div class="muzzle">♡</div>
+        </div>
+        <div class="body"></div>
+        <div class="arm arm-left"></div>
+        <div class="arm arm-right"><span class="flower">🌷</span></div>
+        <div class="leg leg-left"></div><div class="leg leg-right"></div>
+      </div>
+    </div>
+  </div>
+  <button class="btn" type="button" onclick="backToFinal()">ONE MORE HUG 🤗</button>
+  <div class="note">A little surprise just appeared for you… 🥰</div>
+</section>
+
+</div>
+</div>
+
+<script>
+"use strict";
+
+const emojis=["💗","💕","💖","✨","🌸","💞"];
+
+for(let i=0;i<18;i++){
+  const e=document.createElement("div");
+  e.className="bg-heart";
+  e.textContent=emojis[i%emojis.length];
+  e.style.left=(Math.random()*100)+"%";
+  e.style.animationDelay=(-Math.random()*7)+"s";
+  e.style.animationDuration=(5+Math.random()*5)+"s";
+  e.style.fontSize=(16+Math.random()*25)+"px";
+  document.body.appendChild(e);
+}
+
+function showSection(id){
+  document.querySelectorAll(".card > section").forEach(s=>s.classList.add("hidden"));
+  const target=document.getElementById(id);
+  if(target) target.classList.remove("hidden");
+}
+
+function speakTeddy(){
+  if(!("speechSynthesis" in window)){
+    alert("Is browser mein voice support available nahi hai.");
+    return;
+  }
+  const voiceBtn=document.getElementById("voiceBtn");
+  if(voiceBtn) voiceBtn.textContent="🔊 Teddy बोल रहा है...";
+  document.querySelector(".walking-teddy")?.classList.add("speaking");
+  window.speechSynthesis.cancel();
+
+  const msg=new SpeechSynthesisUtterance(
+    "Hello bby girl... Aap kitni sundar ho yaar... Mujhe aapko ek pyari si ring deni hai... Please accept kar lena... mana mat karna."
+  );
+  msg.lang="hi-IN";
+  msg.rate=.78;
+  msg.pitch=1.48;
+  msg.volume=1;
+  msg.onend=()=>{
+    document.querySelector(".walking-teddy")?.classList.remove("speaking");
+    if(voiceBtn) voiceBtn.textContent="🔊 Teddy की आवाज़ फिर सुनें";
+  };
+  window.speechSynthesis.speak(msg);
+}
+
+let apologyStep=0;
+let busy=false;
+
+const apologyQuestions=[
+  {
+    q:"Kya maine tumhe hurt kiya?",
+    yes:"Haan… aur mujhe uska genuinely regret hai. 🥺❤️",
+    no:"Phir bhi agar kabhi meri wajah se bura laga ho, I'm sorry. 🫶"
+  },
+  {
+    q:"Kya mujhe tumse properly sorry bolna chahiye?",
+    yes:"Bilkul… aur is baar sirf sorry nahi, samajhna bhi hai. ❤️",
+    no:"Main phir bhi dil se sorry bolunga. 🥺🌷"
+  },
+  {
+    q:"Kya main future mein better kar sakta hoon?",
+    yes:"Main promise karta hoon, apne efforts kam nahi karunga. 🤝❤️",
+    no:"Mujhe pata hai trust actions se banta hai… main actions se prove karunga. 🥺"
+  },
+  {
+    q:"Kya tum meri ek chhoti si baat sunogi?",
+    yes:"Bas itna hi chahiye tha… ab ring wali baat sun lo na. 💍🥺",
+    no:"Theek hai… main force nahi karunga. Jab tum ready ho tab. ❤️"
+  }
+];
+
+function startApology(){
+  apologyStep=0;
+  busy=false;
+  showSection("apologyGame");
+  renderApology();
+}
+
+function renderApology(){
+  const item=apologyQuestions[apologyStep];
+  document.getElementById("apologyQuestion").textContent=item.q;
+  document.getElementById("apologyTitle").textContent=
+    apologyStep===0 ? "Ek chhota sa question…" : "Ek aur sach-sach answer… 🥺";
+  document.getElementById("apologyReaction").textContent="Sach-sach batana… 🥺";
+  document.getElementById("apologyFill").style.width=
+    ((apologyStep/apologyQuestions.length)*100)+"%";
+  document.getElementById("answerRow").innerHTML=
+    '<button class="answer-btn" type="button" onclick="answerApology(true)">Haan 🥺</button>'+
+    '<button class="answer-btn" type="button" onclick="answerApology(false)">Nahi ❤️</button>';
+}
+
+function answerApology(isYes){
+  if(busy) return;
+  busy=true;
+  const item=apologyQuestions[apologyStep];
+  const reaction=document.getElementById("apologyReaction");
+  reaction.textContent=isYes?item.yes:item.no;
+  document.getElementById("apologyTeddy").textContent=isYes?"🧸🌷":"🧸🥺";
+
+  setTimeout(()=>{
+    apologyStep++;
+    busy=false;
+
+    if(apologyStep<apologyQuestions.length){
+      renderApology();
+      return;
+    }
+
+    document.getElementById("apologyFill").style.width="100%";
+    document.getElementById("apologyTitle").textContent="Thank you for listening… ❤️";
+    document.getElementById("apologyQuestion").textContent=
+      "Ab please meri ek chhoti si request sun lo… 💍🥺";
+    document.getElementById("answerRow").innerHTML=
+      '<button class="btn yes" type="button" onclick="goToRingQuestion()">PLEASE SUNO NA 💗</button>';
+    reaction.textContent="Promise, main tumhe force nahi karunga. ❤️";
+  },700);
+}
+
+function goToRingQuestion(){
+  showSection("question");
+}
+
+function chooseNo(){
+  const hint=document.getElementById("noHint");
+  hint.textContent="Theek hai ❤️ Main tumhara answer respect karunga. Jab tum ready ho, tab.";
+}
+
+function showFinal(){
+  showSection("final");
+  burstConfetti(42);
+}
+
+function openLetter(){
+  showSection("letter");
+  document.getElementById("teddySurprise").classList.remove("hidden");
+  launchFireworks();
+  setTimeout(speakTeddy,450);
+}
+
+function launchFireworks(){
+  const symbols=["🎆","✨","💥","💖","🌟"];
+  for(let i=0;i<55;i++){
+    const f=document.createElement("div");
+    f.className="firework";
+    f.textContent=symbols[Math.floor(Math.random()*symbols.length)];
+    f.style.left=(20+Math.random()*60)+"%";
+    f.style.top=(15+Math.random()*45)+"%";
+    f.style.setProperty("--x",(Math.random()*500-250)+"px");
+    f.style.setProperty("--y",(Math.random()*420-210)+"px");
+    f.style.animationDelay=(Math.random()*.8)+"s";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),2300);
+  }
+}
+
+function burstConfetti(count){
+  for(let i=0;i<count;i++){
+    const c=document.createElement("div");
+    c.className="confetti";
+    c.textContent=emojis[Math.floor(Math.random()*emojis.length)];
+    c.style.left="50%";
+    c.style.top="48%";
+    c.style.setProperty("--x",(Math.random()*700-350)+"px");
+    c.style.setProperty("--y",(Math.random()*800-400)+"px");
+    c.style.animationDelay=(Math.random()*.25)+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),3200);
+  }
+}
+
+function backToFinal(){
+  document.getElementById("teddySurprise").classList.add("hidden");
+  showSection("final");
+  burstConfetti(18);
+}
+</script>
+</body>
+</html>
